@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taquería Marcos - Menú Oficial</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Roboto:wght@400;700&display=swap');
+
+        :root {
+            --primary-orange: #FF8C00;
+            --accent-orange: #E67E00;
+            --dark-black: #111111;
+            --bg-cream: #FFF8E1; 
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--dark-black);
+        }
+
+        h1, h2, h3 { font-family: 'Merriweather', serif; text-transform: uppercase; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--dark-black);
+            color: var(--primary-orange);
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .logo-container {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .logo-text { font-size: 1.8rem; letter-spacing: 1px; }
+        .logo-icon { font-size: 2rem; }
+
+        /* --- NAV --- */
+        nav {
+            background-color: var(--primary-orange);
+            padding: 10px 0;
+            border-bottom: 4px solid #cc6e00;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .nav-list {
+            list-style: none; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;
+        }
+        .nav-list li a {
+            text-decoration: none; color: var(--dark-black); font-weight: bold;
+            font-size: 0.9rem; padding: 8px 20px; border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.2); transition: background 0.3s;
+        }
+        .nav-list li a:hover { background-color: var(--bg-cream); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        /* --- GRID DEL MENÚ --- */
+        .menu-grid-section { margin-top: 40px; margin-bottom: 60px; }
+
+        .menu-title {
+            text-align: center; font-size: 2rem; margin-bottom: 30px;
+            color: var(--dark-black); border-bottom: 3px solid var(--primary-orange);
+            display: inline-block; padding-bottom: 5px;
+        }
+
+        .category-separator {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            color: var(--accent-orange);
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 40px 20px;
+        }
+
+        .menu-item {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; padding: 15px;
+            transition: transform 0.2s, border-color 0.2s;
+            border: 2px solid transparent; border-radius: 8px;
+            background-color: rgba(255,255,255, 0.6);
+        }
+
+        .menu-item:hover {
+            border-color: var(--primary-orange); background-color: var(--white);
+            transform: translateY(-5px); cursor: pointer;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            width: 100%; height: 180px; object-fit: cover;
+            border-radius: 6px; margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .item-name {
+            font-size: 1rem; margin-bottom: 8px; color: var(--dark-black);
+            font-weight: 900; line-height: 1.2; min-height: 2.4em;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .item-price {
+            font-family: 'Roboto', sans-serif; font-size: 1.2rem;
+            color: #D35400; font-weight: bold;
+        }
+
+        /* --- FOOTER / UBICACIÓN --- */
+        footer {
+            background-color: var(--dark-black);
+            color: var(--white);
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-location {
+            padding: 40px 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-location h3 {
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .address-text {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .footer-copy {
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <span class="logo-icon">🌮</span>
+            <div class="logo-text">TAQUERIA MARCOS</div>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="nav-list">
+            <li><a href="#">MENÚ</a></li>
+            <li><a href="#">PROMOCIONES</a></li>
+            <li><a href="#">UBICACIÓN</a></li>
+            <li><a href="#">CONTACTO</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <section class="menu-grid-section">
+            <div style="text-align: center;">
+                <h2 class="menu-title">NUESTRO MENÚ</h2>
+            </div>
+
+            <div class="menu-grid">
+
+                <h3 class="category-separator">🌮 TACOS DE CORTES</h3>
+
+                <div class="menu-item">
+                    <img src="https://grupobarra.com/wp-content/uploads/2020/09/Tacos-de-ribeye2_-e1599488815351.jpg" alt="Taco Rib Eye">
+                    <h3 class="item-name">TACO DE RIB EYE</h3>
+                    <span class="item-price">$32.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://as1.ftcdn.net/v2/jpg/06/37/09/46/1000_F_637094611_mPV0Fi4q6W5FmjqwZX5lnsYdFSvnM9qm.jpg" alt="Taco Picaña">
+                    <h3 class="item-name">TACO DE PICAÑA</h3>
+                    <span class="item-price">$32.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.y8_NrgfWhWRLEKqVHS0RkQHaEJ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Taco Arrachera">
+                    <h3 class="item-name">TACO DE ARRACHERA</h3>
+                    <span class="item-price">$32.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://sumerlabs.com/sumer-app-90b8f.appspot.com/product_photos/d6e5b90d3a4d24ed5bf7f5726f18a43a/c63f7ce0-4d98-11ec-a469-bd45168b4c53?alt=media&token=d0e27906-e080-423d-b908-e0014b18d77d" alt="Taco Chorizo Argentino">
+                    <h3 class="item-name">TACO CHORIZO ARGENTINO</h3>
+                    <span class="item-price">$32.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://th.bing.com/th/id/R.495444f9cc39f0bbc688a3a1be96f155?rik=izU4SoErbARWhg&pid=ImgRaw&r=0" alt="Taco Chistorra">
+                    <h3 class="item-name">TACO DE CHISTORRA</h3>
+                    <span class="item-price">$32.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://www.cocinayaficiones.com/wp-content/uploads/2020/08/fajitas-con-costillas-al-estilo-de-Dabiz-Munoz-1.jpg" alt="Taco Costilla">
+                    <h3 class="item-name">TACO DE COSTILLA</h3>
+                    <span class="item-price">$32.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://realfood.com.mx/wp-content/uploads/2021/07/20190820_104324-e1626197695720.jpg" alt="Taco Top Sirloin">
+                    <h3 class="item-name">TACO TOP SIRLOIN</h3>
+                    <span class="item-price">$32.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://img-global.cpcdn.com/recipes/30c76b77cede55f3/680x482cq70/tacos-de-cecina-foto-principal.jpg" alt="Taco Cecina">
+                    <h3 class="item-name">TACO DE CECINA</h3>
+                    <span class="item-price">$32.00</span>
+                </div>
+
+
+                <h3 class="category-separator">🥖 TORTAS</h3>
+
+                <div class="menu-item">
+                    <img src="https://img.freepik.com/premium-photo/picture-delicious-sandwich-torta-with-meat-avocado-cheese-typical-mexican-food-torta-roast-beef_692702-766.jpg?w=2000" alt="Torta Rib Eye">
+                    <h3 class="item-name">TORTA RIB EYE</h3>
+                    <span class="item-price">$90.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://img.freepik.com/premium-photo/picture-delicious-sandwich-torta-with-meat-avocado-cheese-typical-mexican-food-torta-roast-beef_692702-766.jpg?w=2000" alt="Torta Picaña">
+                    <h3 class="item-name">TORTA PICAÑA</h3>
+                    <span class="item-price">$90.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://img.freepik.com/premium-photo/picture-delicious-sandwich-torta-with-meat-avocado-cheese-typical-mexican-food-torta-roast-beef_692702-766.jpg?w=2000" alt="Torta Arrachera">
+                    <h3 class="item-name">TORTA ARRACHERA</h3>
+                    <span class="item-price">$90.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://img.freepik.com/premium-photo/picture-delicious-sandwich-torta-with-meat-avocado-cheese-typical-mexican-food-torta-roast-beef_692702-766.jpg?w=2000" alt="Torta Chorizo">
+                    <h3 class="item-name">TORTA CHORIZO ARGENTINO</h3>
+                    <span class="item-price">$90.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://img.freepik.com/premium-photo/picture-delicious-sandwich-torta-with-meat-avocado-cheese-typical-mexican-food-torta-roast-beef_692702-766.jpg?w=2000" alt="Torta Chistorra">
+                    <h3 class="item-name">TORTA CHISTORRA</h3>
+                    <span class="item-price">$90.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://img.freepik.com/premium-photo/picture-delicious-sandwich-torta-with-meat-avocado-cheese-typical-mexican-food-torta-roast-beef_692702-766.jpg?w=2000" alt="Torta Sirloin">
+                    <h3 class="item-name">TORTA TOP SIRLOIN</h3>
+                    <span class="item-price">$90.00</span>
+                </div>
+
+
+                <h3 class="category-separator">🥤 BEBIDAS Y CERVEZAS</h3>
+
+                <div class="menu-item">
+                    <img src="https://thumbs.dreamstime.com/b/tres-botellas-de-refresco-en-un-restaurante-este-rutherford-nueva-jersey-usa-abril-refrescos-botella-vidrio-sprite-coca-cola-y-249226450.jpg" alt="Refresco">
+                    <h3 class="item-name">REFRESCO 1/4</h3>
+                    <span class="item-price">$22.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://www.eluniversal.com.mx/resizer/YwcudaAdcf6lDiq1xkN1JCDL3E8=/0x620/cloudfront-us-east-1.images.arcpublishing.com/eluniversal/HAR3FP27O5G4NERMS4PLKTPBVM.jpg" alt="Agua Litro">
+                    <h3 class="item-name">AGUA DEL DÍA (1L)</h3>
+                    <span class="item-price">$40.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://www.eluniversal.com.mx/resizer/YwcudaAdcf6lDiq1xkN1JCDL3E8=/0x620/cloudfront-us-east-1.images.arcpublishing.com/eluniversal/HAR3FP27O5G4NERMS4PLKTPBVM.jpg" alt="Agua Medio">
+                    <h3 class="item-name">AGUA DEL DÍA (1/2L)</h3>
+                    <span class="item-price">$25.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://s1.dia.es/medias/h9c/h3d/9842528845854.jpg" alt="Corona Clara">
+                    <h3 class="item-name">CERVEZA CORONA CLARA</h3>
+                    <span class="item-price">$40.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://i5.walmartimages.com.mx/samsmx/images/product-images/img_large/000792439-1l.jpg?odnHeight=160&odnWidth=160&odnBg=FFFFFF" alt="Victoria Oscura">
+                    <h3 class="item-name">VICTORIA OSCURA</h3>
+                    <span class="item-price">$40.00</span>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://hebmx.vtexassets.com/arquivos/ids/785481/883035.jpg?v=638521841951200000" alt="Modelo Especial">
+                    <h3 class="item-name">MODELO ESPECIAL</h3>
+                    <span class="item-price">$40.00</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-location">
+            <h3>UBICACIÓN</h3>
+            <p class="address-text">
+                📍 Méx MX, Planta Dos, Tepeyac, 55645 Tizayuca, Hgo.
+            </p>
+        </div>
+        <div class="footer-copy">
+            &copy; 2025 Taquería Marcos - El auténtico sabor.
+        </div>
+    </footer>
+
+</body>
+</html>
